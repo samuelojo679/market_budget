@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Market Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="wordmark">
+            <span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>market<span class="wordmark-light">ledger</span></span>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Spend with <em>intention.</em></h1>
+        </section>
+
+        <section class="balance-panel" aria-labelledby="balance-heading">
+            <div class="balance-copy">
+                <h2 id="balance-heading">Remaining to spend</h2>
+                <p class="balance-caption">Your balance updates as you record purchases.</p>
+            </div>
+            <div class="balance-value">
+                <div class="balance-amount">
+                    <span class="balance-currency" aria-hidden="true">$</span>
+                    <p id="display" aria-live="polite">—</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="workspace-grid">
+            <div class="entry-column">
+                <section class="content-section budget-section" aria-labelledby="budget-title">
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+                        <div>
+                            <p class="eyebrow">START HERE</p>
+                            <h2 id="budget-title">Set your budget</h2>
+                        </div>
+                    </div>
+                    <p class="section-copy">Choose the amount you want to take to market.</p>
+                    <div class="field-row">
+                        <label class="sr-only" for="budget">Your market budget</label>
+                        <div class="input-wrap">
+                            <span class="input-prefix" aria-hidden="true">$</span>
+                            <input type="number" id="budget" placeholder="e.g. 50,000" min="0" inputmode="decimal">
+                        </div>
+                        <button class="button button-dark" onclick="enter()">Set budget <span aria-hidden="true">↗</span></button>
+                    </div>
+                </section>
+
+                <section class="content-section purchase-section" aria-labelledby="purchase-title">
+                    <div class="section-heading">
+                        <span class="section-number">02</span>
+                        <div>
+                            <p class="eyebrow">AS YOU SHOP</p>
+                            <h2 id="purchase-title">Add a purchase</h2>
+                        </div>
+                    </div>
+                    <p class="section-copy">Keep a running record of what goes into your basket.</p>
+                    <div class="purchase-fields">
+                        <div class="field-group">
+                            <label for="items">Item</label>
+                            <input type="text" id="items" placeholder="e.g. Brown rice" autocomplete="off">
+                        </div>
+                        <div class="field-group">
+                            <label for="amount">Price</label>
+                            <div class="input-wrap">
+                                <span class="input-prefix" aria-hidden="true">$</span>
+                                <input type="number" id="amount" placeholder="e.g. 5,000" min="0" inputmode="decimal">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="button button-accent" onclick="show()">Add to market list <span aria-hidden="true">+</span></button>
+                </section>
+            </div>
+
+            <section class="content-section history-section" aria-labelledby="history-title">
+                <div class="history-heading">
+                    <div class="section-heading">
+                        <span class="section-number">03</span>
+                        <div>
+                            <p class="eyebrow">YOUR RECORD</p>
+                            <h2 id="history-title">Market list</h2>
+                        </div>
+                    </div>
+                    <span class="history-label">PURCHASE HISTORY</span>
+                </div>
+                <div class="history-rule"></div>
+                <div id="show" aria-live="polite"></div>
+                <div class="empty-state">
+                    <span class="empty-mark" aria-hidden="true"><span></span><span></span></span>
+                    <p class="empty-title">Your list starts here.</p>
+                    <p class="empty-copy">Add your first purchase to keep your market spending in view.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            <span>MARKET LEDGER</span>
+        </footer>
+    </main>
+
+    <script src="budget.js"></script>
+</body>
+
+</html>
